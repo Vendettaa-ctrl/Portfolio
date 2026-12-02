@@ -1,0 +1,362 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  color: white;
+  background: linear-gradient(
+    to bottom,
+    #778fdd 10%,
+    #5288d2 42%,
+    #184c86 100%
+  );
+  min-height: 100vh;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+.bg-text {
+  position: fixed;
+  left: -22%;
+  bottom: -0.14em;
+  width: 100%;
+  text-align: center;
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-size: min(37vw, 560px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.3);
+}
+
+.hero {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 3.2vw, 44px) clamp(20px, 4.5vw, 64px);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.logo-name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 28px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tag::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.nav-link {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  height: 1px;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.arrow {
+  font-size: 21px;
+  transform: translateY(-1px);
+}
+
+.next {
+  justify-self: end;
+  align-self: end;
+  position: relative;
+  right: 60px;
+  bottom: -150px;
+}
+
+h1 {
+  position: relative;
+  top: 50px;
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(64px, 13.5vw, 230px);
+  line-height: 0.88;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-shadow: 0 8px 20px rgba(10, 35, 80, 0.5);
+}
+
+h1 span {
+  display: block;
+}
+
+.indent {
+  padding-left: clamp(40px, 12vw, 200px);
+}
+
+.text {
+  position: relative;
+  top: 55px;
+  max-width: 34ch;
+  margin-top: clamp(20px, 3vw, 40px);
+  margin-left: clamp(0px, 0.5vw, 8px);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fade {
+  opacity: 0;
+  animation: slideUp 0.9s forwards;
+}
+
+.one {
+  animation-delay: 0.15s;
+}
+.two {
+  animation-delay: 0.26s;
+}
+.three {
+  animation-delay: 0.37s;
+}
+.four {
+  animation-delay: 0.48s;
+}
+.five {
+  animation-delay: 0.59s;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(191, 240, 200, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(191, 240, 200, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(191, 240, 200, 0);
+  }
+}
+
+@keyframes drip {
+  to {
+    top: 100%;
+  }
+}
+
+.about,
+#contact {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: center;
+  padding: 100px 5vw;
+  text-align: left;
+  top: 200px;
+}
+
+.about h2,
+#contact h2 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(64px, 13.5vw, 230px);
+  line-height: 0.88;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-shadow: 0 8px 20px rgba(10, 35, 80, 0.5);
+}
+
+.about h3 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 6.5vw, 115px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-shadow: 0 8px 20px rgba(10, 35, 80, 0.5);
+  margin: 50px 0 24px;
+  width: 100%;
+  text-align: center;
+}
+
+.text1 {
+  max-width: 600px;
+  margin-top: 20px;
+  line-height: 1.6;
+  font-size: 20px;
+}
+
+.skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.skills li {
+  position: relative;
+  width: min(250px, 100%);
+  aspect-ratio: 5 / 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(253, 234, 234);
+  color: #184c86;
+  border-radius: 16px;
+  outline: 2px solid rgba(24, 76, 134, 0.25);
+  outline-offset: -10px;
+  box-shadow: 0 10px 25px rgba(10, 35, 80, 0.35);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.skills li img {
+  width: 70px;
+  height: auto;
+  max-height: 170px;
+  object-fit: contain;
+}
+
+.skills li::before {
+  content: attr(data-name);
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.skills li::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: 18px;
+  right: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  transform: rotate(180deg);
+}
+
+.skills li:hover {
+  transform: translateY(-14px) rotate(-3deg);
+  box-shadow: 0 20px 35px rgba(10, 35, 80, 0.45);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Tablet */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 100px;
+    }
+
+    .skills li {
+        width: 200px;
+    }
+
+    .skills li img {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 50px;
+    }
+
+    .skills li {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .skills li img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .text1 {
+        font-size: 16px;
+    }
+}
