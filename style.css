@@ -245,7 +245,7 @@ h1 span {
   line-height: 0.88;
   text-transform: uppercase;
   text-shadow: 0 8px 20px rgba(10, 35, 80, 0.5);
-  margin: 50px 0 24px;
+  margin: 325px 0 24px;
   width: 100%;
   text-align: center;
 }
@@ -256,6 +256,47 @@ h1 span {
   line-height: 1.6;
   font-size: 20px;
 }
+
+.Profile {
+  position: absolute;
+  top: 290px;
+  right: 5vw;
+  width: 420px;
+  height: 420px;
+  z-index: 1;
+}
+
+.Profile::before {
+  content: "";
+  position: absolute;
+  top: 90px;
+  left: 16%;
+  transform: translateX(-50%);
+  width: 380px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #184c86, #5288d2);
+  z-index: -1;
+}
+
+.profile-image {
+  position: absolute;
+  bottom: -25px;
+  left: 14%;
+  transform: translateX(-50%);
+  width: 340px;
+  border-radius: 70%;
+}
+
+@media (max-width: 1100px) {
+  .Profile {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 30px auto 0;
+  }
+}
+
 
 .skills {
   list-style: none;
@@ -284,7 +325,7 @@ h1 span {
 }
 
 .skills li img {
-  width: 70px;
+  width: 240px;
   height: auto;
   max-height: 170px;
   object-fit: contain;
