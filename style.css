@@ -9,6 +9,12 @@ html {
   scroll-padding-top: 0px;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
   color: white;
@@ -235,7 +241,8 @@ h1 span {
   text-shadow: 0 8px 20px rgba(10, 35, 80, 0.5);
 }
 
-.about h3 {
+.about h3,
+#Hobbies h3 {
   font-family: "Anton", Impact, "Arial Narrow", sans-serif;
   font-weight: 400;
   font-size: clamp(32px, 6.5vw, 115px);
@@ -262,44 +269,27 @@ h1 span {
   right: 5vw;
   width: 420px;
   height: 420px;
-  z-index: 1;
-}
-
-.Profile::before {
-  content: "";
-  position: absolute;
-  top: 90px;
-  left: 16%;
-  transform: translateX(-50%);
-  width: 380px;
-  aspect-ratio: 1;
   border-radius: 50%;
+  overflow: hidden;
   background: linear-gradient(45deg, #184c86, #5288d2);
-  z-index: -1;
+  z-index: 1;
 }
 
 .profile-image {
   position: absolute;
-  bottom: -25px;
-  left: 14%;
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  bottom: 0;
   transform: translateX(-50%);
-  width: 340px;
-  border-radius: 70%;
+  object-fit: contain;
+  object-position: center bottom;
   animation: profile-float 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .profile-image {
     animation: none;
-  }
-}
-
-@media (max-width: 1100px) {
-  .Profile {
-    position: relative;
-    top: auto;
-    right: auto;
-    margin: 30px auto 0;
   }
 }
 
@@ -371,10 +361,16 @@ h1 span {
   box-shadow: 0 20px 35px rgba(10, 35, 80, 0.45);
 }
 
+#Hobbies {
+  margin-top: -60px;
+}
+
 .Hobby-container {
   width: 100%;
+  display: flex;
+  justify-content: center;
   max-width: 500px;
-  margin: 0 0 0 auto;
+  margin: -145px 100px 0 auto;
   padding: 40px;
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -382,9 +378,6 @@ h1 span {
   box-shadow: 0 10px 25px rgba(10, 35, 80, 0.35);
   backdrop-filter: blur(10px);
   box-sizing: border-box;
-}
-#Hobbies {
-  margin-top: -60px;
 }
 
 .Hobby {
@@ -430,33 +423,333 @@ h1 span {
 .text2 {
   position: relative;
   max-width: 450px;
-  top: 175px;
-  margin-left:100px;
+  top: 130px;
+  margin-left: 100px;
   line-height: 1.6;
-  font-size: clamp(15px, 1.25vw, 18px);
+  font-size: clamp(18px, 1.35vw, 21px);
   font-family: "Manrope", sans-serif;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.85);
 }
 
+.contact-container {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+#contact .contact-container h2 {
+  font-size: clamp(64px, 10vw, 170px);
+}
+
+.text3 a {
+  margin-right: 24px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  transition: border-color 0.3s;
+}
+
+.text3 a:hover {
+  border-color: white;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 480px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(10, 35, 80, 0.35);
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.contact-form textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.contact-form ::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: white;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #184c86;
+  background: white;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.form-note {
+  margin-top: 14px;
+  font-size: 14px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-note a {
+  text-decoration: underline;
+}
+
+.text3 {
+  max-width: 700px;
+  font-size: clamp(18px, 1.2vw, 26px);
+  line-height: 1.6;
+  font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  margin-top: 20px;
+}
+
+.text3 a {
+  margin-right: 24px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  transition: border-color 0.3s;
+}
+
+.text3 a:hover {
+  border-color: white;
+}
+
+@media (max-width: 1100px) {
+  .Profile {
+    width: 350px;
+    height: 350px;
+    right: 3vw;
+  }
+
+  .Profile::before {
+    width: 300px;
+  }
+
+  .profile-image {
+    width: 280px;
+  }
+
+  .about h3,
+  #Hobbies h3 {
+    margin-top: 150px;
+  }
+
+  .Hobby-container {
+    margin-right: 30px;
+  }
+
+  .text2 {
+    margin-left: 30px;
+    top: 80px;
+  }
+}
+
 @media (max-width: 768px) {
+  .hero {
+    padding: 120px 30px 50px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
   h1 {
-    font-size: 100px;
+    font-size: clamp(60px, 12vw, 100px);
+  }
+
+  .about,
+  #contact {
+    padding: 100px 30px;
+  }
+
+  .about h2,
+  #contact h2 {
+    font-size: clamp(55px, 11vw, 90px);
+  }
+
+  .Profile {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: 350px;
+    margin-top: 30px;
+  }
+
+  .Profile::before {
+    left: 50%;
+    top: 30px;
+    width: 280px;
+    transform: translateX(-50%);
+  }
+
+  .profile-image {
+    left: 50%;
+    bottom: 0;
+    width: 250px;
+    transform: translateX(-50%);
+  }
+
+  .text1 {
+    max-width: 100%;
+    font-size: 17px;
+  }
+
+  .about h3,
+  #Hobbies h3 {
+    margin: 100px 0 30px;
+    font-size: clamp(40px, 8vw, 65px);
+  }
+
+  .Skill-Container {
+    padding: 25px;
+  }
+
+  .skills {
+    gap: 20px;
   }
 
   .skills li {
-    width: 200px;
+    width: 180px;
   }
 
   .skills li img {
     width: 140px;
-    height: 140px;
+    max-height: 140px;
+  }
+
+  .Hobby-container {
+  width: 100%;
+  max-width: none;
+  margin: 30px 0 0;
+  }
+
+  .Hobby {
+    justify-content: center;
+  }
+
+  .text2 {
+    max-width: 100%;
+    top: auto;
+    margin: 30px 0;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-form {
+    max-width: 100%;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+  .hero {
+    padding: 100px 20px 40px;
+  }
+
+  header {
+    font-size: 11px;
+  }
+
+  .logo-name {
+    font-size: 16px;
+  }
+
+  .tag {
+    padding-left: 0;
+    font-size: 10px;
+  }
+
+  .tag::before {
+    width: 25px;
+  }
+
   h1 {
-    font-size: 50px;
+    font-size: clamp(45px, 13vw, 60px);
+  }
+
+  .indent {
+    padding-left: 30px;
+  }
+
+  .text {
+    font-size: 15px;
+  }
+
+  .bg-text {
+    font-size: 45vw;
+  }
+
+  .about,
+  #contact {
+    padding: 80px 20px;
+  }
+
+  .about h2,
+  #contact h2 {
+    font-size: clamp(42px, 13vw, 60px);
+  }
+
+  .Profile {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 260px;
+    height: 260px;
+    margin: 30px auto;
+  }
+
+  .profile-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .text1 {
+    font-size: 15px;
+  }
+
+  .about h3,
+  #Hobbies h3 {
+    font-size: 38px;
+    margin: 80px 0 25px;
+  }
+
+  .Skill-Container {
+    padding: 15px;
   }
 
   .skills li {
@@ -465,11 +758,71 @@ h1 span {
   }
 
   .skills li img {
-    width: 120px;
-    height: 120px;
+    width: 130px;
+    max-height: 130px;
   }
 
-  .text1 {
+  .Hobby-container {
+  width: 100%;
+  max-width: none;
+  margin: 30px 0 0;
+  }
+
+  .Hobby {
+    gap: 15px;
+  }
+
+  .Hobby li {
+    width: 120px;
+  }
+
+  .Hobby li img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+  }
+
+  .text2 {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    top: auto;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+
+  #Hobbies {
+    margin-top: 0;
+  }
+  .text3 {
     font-size: 16px;
+  }
+
+  .text3 a {
+    margin-right: 10px;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+
+  .about h2,
+  #contact h2 {
+    font-size: 40px;
+  }
+
+  .Hobby li {
+    width: 100%;
   }
 }
