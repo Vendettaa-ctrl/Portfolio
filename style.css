@@ -49,12 +49,7 @@ a {
 }
 
 .hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 180px clamp(20px, 4.5vw, 64px) 60px;
+  padding-top: 230px;
 }
 
 header {
@@ -147,9 +142,6 @@ h1 span {
 }
 
 .text {
-  max-width: 500px;
-  margin-top: clamp(20px, 3vw, 40px);
-  margin-left: clamp(0px, 0.5vw, 8px);
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.72);
@@ -362,29 +354,34 @@ h1 span {
 }
 
 #Hobbies {
-  margin-top: -60px;
+  padding-top: 110px;
+}
+
+#Hobbies h3 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 8vw, 110px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-shadow: 0 8px 20px rgba(10, 35, 80, 0.5);
 }
 
 .Hobby-container {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  max-width: 500px;
-  margin: -145px 100px 0 auto;
+  max-width: 560px;
   padding: 40px;
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 24px;
   box-shadow: 0 10px 25px rgba(10, 35, 80, 0.35);
   backdrop-filter: blur(10px);
-  box-sizing: border-box;
 }
 
 .Hobby {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 30px;
 }
 
@@ -421,12 +418,9 @@ h1 span {
 }
 
 .text2 {
-  position: relative;
-  max-width: 450px;
-  top: 130px;
-  margin-left: 100px;
+  max-width: 520px;
   line-height: 1.6;
-  font-size: clamp(18px, 1.35vw, 21px);
+  font-size: clamp(16px, 1.35vw, 21px);
   font-family: "Manrope", sans-serif;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.85);
@@ -434,11 +428,14 @@ h1 span {
 
 .contact-container {
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 480px);
   align-items: center;
   gap: 40px;
+}
+
+.contact-container > div {
+  min-width: 0;
 }
 
 #contact .contact-container h2 {
@@ -464,6 +461,7 @@ h1 span {
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
   box-shadow: 0 10px 25px rgba(10, 35, 80, 0.35);
+  justify-self: end;
 }
 
 .contact-form label {
@@ -651,9 +649,9 @@ h1 span {
   }
 
   .Hobby-container {
-  width: 100%;
-  max-width: none;
-  margin: 30px 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 30px 0 0;
   }
 
   .Hobby {
@@ -664,11 +662,6 @@ h1 span {
     max-width: 100%;
     top: auto;
     margin: 30px 0;
-  }
-
-  .contact-container {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .contact-form {
@@ -712,6 +705,9 @@ h1 span {
 
   .bg-text {
     font-size: 45vw;
+    font-size: 32vw;
+    left: -8%;
+    bottom: 12vh;
   }
 
   .about,
@@ -763,9 +759,7 @@ h1 span {
   }
 
   .Hobby-container {
-  width: 100%;
-  max-width: none;
-  margin: 30px 0 0;
+    padding: 20px;
   }
 
   .Hobby {
@@ -794,6 +788,16 @@ h1 span {
   #Hobbies {
     margin-top: 0;
   }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-form {
+    justify-self: stretch;
+    max-width: 100%;
+  }
+
   .text3 {
     font-size: 16px;
   }
