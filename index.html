@@ -41,6 +41,11 @@
         </ul>
       </div>
     </nav>
+
+    <div class="hero-photo">
+      <img src="ICON/PIC.png" alt="Photo of Jian Carlo">
+    </div>
+
     <div class="row">
       <div class="col-12">
         <h1 class="text-uppercase fw-normal mb-0">
@@ -174,7 +179,7 @@
       const message = document.getElementById("c-message").value;
 
       const subject = encodeURIComponent("Portfolio message from " + name);
-      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+      const body = encodeURIComponent("Name: " + name + "Email: " + email + "\n\nMessage: " + message);
 
       const gmailUrl = "https://mail.google.com/mail/?view=cm&to=" + myEmail + "&su=" + subject + "&body=" + body;
 
