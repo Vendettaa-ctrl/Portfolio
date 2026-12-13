@@ -68,6 +68,7 @@ header {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+
 .tag {
   display: flex;
   align-items: center;
@@ -120,6 +121,59 @@ header {
 
 .nav-link:hover::after {
   transform: scaleX(1);
+}
+
+.hero-photo {
+  --size: clamp(240px, 24vw, 380px);
+  position: absolute;
+  top: 50%;
+  right: 3vw;
+  width: var(--size);
+  height: var(--size);
+  margin-top: calc(var(--size) / -2);
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(45deg, #184c86, #5288d2);
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 10px;
+  box-shadow:
+    0 20px 60px rgba(10, 35, 80, 0.45),
+    0 0 90px rgba(140, 175, 255, 0.35);
+  z-index: 1;
+  opacity: 0;
+  animation:
+    slideUp 0.9s 0.5s forwards,
+    hero-float 4s 1.4s ease-in-out infinite;
+}
+
+.hero-photo img, .Profile-image {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes Profile-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 h1 {
@@ -576,6 +630,19 @@ h1 span {
 @media (max-width: 768px) {
   .hero {
     padding: 120px 30px 50px;
+  }
+
+  .hero > .row {
+    order: 2;
+  }
+
+  .hero-photo {
+    --size: clamp(180px, 50vw, 260px);
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 1;
+    margin: 24px auto 0;
   }
 
   header {
