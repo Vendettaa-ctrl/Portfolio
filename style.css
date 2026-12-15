@@ -146,11 +146,7 @@ header {
     hero-float 4s 1.4s ease-in-out infinite;
 }
 
-<<<<<<< HEAD
 .hero-photo img {
-=======
-.hero-photo img, .Profile-image {
->>>>>>> af7a30a5b822a7dd1f939042ad54caa80f009658
   position: absolute;
   left: 0;
   bottom: 0;
@@ -170,8 +166,6 @@ header {
   }
 }
 
-<<<<<<< HEAD
-=======
 @keyframes Profile-float {
   0%,
   100% {
@@ -182,7 +176,6 @@ header {
   }
 }
 
->>>>>>> af7a30a5b822a7dd1f939042ad54caa80f009658
 h1 {
   font-family: "Anton", Impact, "Arial Narrow", sans-serif;
   font-weight: 400;
